@@ -1,0 +1,6 @@
+{
+  "name": "포켓멍즈 (PocketMungs)",
+  "description": "반려인을 위한 15cm 프리미엄 핸드메이드 강아지 인형 스토어",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

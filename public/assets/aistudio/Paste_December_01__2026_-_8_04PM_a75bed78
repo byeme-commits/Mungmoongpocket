@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>포켓멍즈 (PocketMungs) - 우리 아이 닮은꼴 15cm 프리미엄 강아지 인형</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Pretendard & Jua -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Pretendard', sans-serif;
+            background-color: #FFFDF9;
+            color: #3D312A;
+        }
+        .font-brand {
+            font-family: 'Jua', sans-serif;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F5EFE6;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D4A373;
+            border-radius: 4px;
+        }
+        .doll-card:hover .doll-avatar {
+            transform: scale(1.08) rotate(3deg);
+        }
+        .doll-avatar {
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-amber-200 selection:text-amber-900">
+
+    <!-- Top Notice Bar -->
+    <div class="bg-[#5C4033] text-amber-50 text-xs sm:text-sm py-2 px-4 text-center font-medium">
+        🐾 반려인을 위한 15cm 미니미 강아지 인형 전문점 | 30,000원 이상 구매 시 무료배송 & 이름표 각인 증정!
+    </div>
+
+    <!-- Header -->
+    <header class="sticky top-0 z-40 bg-[#FFFDF9]/90 backdrop-blur-md border-b border-amber-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2 cursor-pointer" onclick="resetFilters()">
+                <div class="w-10 h-10 bg-amber-400 rounded-2xl flex items-center justify-center text-2xl shadow-sm">
+                    🐶
+                </div>
+                <div>
+                    <span class="font-brand text-2xl text-[#4A3525] tracking-wide">포켓멍즈</span>
+                    <span class="hidden sm:inline-block text-xs text-amber-700 bg-amber-100 px-2 py-0.5 rounded-full ml-1 font-semibold">15cm 핸드메이드</span>
+                </div>
+            </div>
+
+            <!-- Search Bar (Desktop) -->
+            <div class="hidden md:flex flex-1 max-w-md mx-8">
+                <div class="relative w-full">
+                    <input type="text" id="searchInput" oninput="filterProducts()" placeholder="우리 강아지 견종을 검색해보세요 (예: 말티즈, 시바, 포메...)" 
+                        class="w-full pl-10 pr-4 py-2 bg-amber-50/70 border border-amber-200 rounded-full text-sm focus:outline-none focus:ring-2 focus:ring-amber-400 focus:bg-white transition">
+                    <i data-lucide="search" class="w-4 h-4 text-amber-600 absolute left-3.5 top-2.5"></i>
+                </div>
+            </div>
+
+            <!-- Cart Button -->
+            <button onclick="toggleCart()" class="relative flex items-center gap-2 bg-amber-100 hover:bg-amber-200 text-[#4A3525] px-4 py-2 rounded-full font-semibold text-sm transition">
+                <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                <span>장바구니</span>
+                <span id="cartCount" class="bg-[#D97706] text-white text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="relative overflow-hidden bg-gradient-to-b from-amber-50 to-[#FFFDF9] py-12 sm:py-16 border-b border-amber-100/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-200/60 text-amber-900 text-xs font-bold mb-4">
+                        <span>✨ 집사들의 최애 굿즈</span>
+                        <span>•</span>
+                        <span>총 24종 견종 라인업</span>
+                    </div>
+                    <h1 class="font-brand text-3xl sm:text-5xl text-[#3D312A] leading-tight mb-4">
+                        외출할 때도 언제나 함께,<br>
+                        <span class="text-[#D97706]">우리 아이 닮은 15cm 인형</span>
+                    </h1>
+                    <p class="text-stone-600 text-base sm:text-lg mb-6 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        가방에 쏙 들어가는 아담한 <strong>15cm 사이즈</strong>로 산책 가방 키링부터 책상 위 오브제까지! 
+                        우리 강아지의 실제 모질과 표정을 살린 고밀도 극세사 원단으로 제작했습니다.
+                    </p>
+                    <div class="flex flex-wrap justify-center lg:justify-start gap-3 text-sm">
+                        <div class="flex items-center gap-1.5 bg-white px-3.5 py-2 rounded-xl border border-amber-200/80 shadow-sm">
+                            <span class="text-amber-500">📏</span>
+                            <span><strong>표준 규격:</strong> 약 15cm (±1cm)</span>
+                        </div>
+                        <div class="flex items-center gap-1.5 bg-white px-3.5 py-2 rounded-xl border border-amber-200/80 shadow-sm">
+                            <span class="text-amber-500">🧸</span>
+                            <span><strong>KC 인증:</strong> 무독성 친환경 솜</span>
+                        </div>
+                        <div class="flex items-center gap-1.5 bg-white px-3.5 py-2 rounded-xl border border-amber-200/80 shadow-sm">
+                            <span class="text-amber-500">🏷️</span>
+                            <span><strong>맞춤 옵션:</strong> 인식표 목걸이 선택 가능</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Size Comparison Visual Box -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white p-6 rounded-3xl border border-amber-200 shadow-lg relative">
+                        <div class="text-center mb-3">
+                            <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Real Size Guide</span>
+                            <h3 class="font-brand text-xl text-[#4A3525]">한 손에 쏙 들어오는 15cm 크기 비교</h3>
+                        </div>
+                        <div class="bg-amber-50/80 rounded-2xl p-6 flex items-end justify-center gap-8 border border-dashed border-amber-300">
+                            <!-- Smartphone Reference -->
+                            <div class="flex flex-col items-center">
+                                <div class="w-16 h-32 bg-stone-800 rounded-xl border-2 border-stone-600 flex items-center justify-center text-white text-xs shadow-md relative">
+                                    <span>스마트폰<br>(약 14.7cm)</span>
+                                </div>
+                                <span class="text-xs text-stone-500 mt-2 font-medium">일반 스마트폰</span>
+                            </div>
+                            <!-- Ruler Line -->
+                            <div class="h-32 flex flex-col justify-between items-center text-amber-700 text-xs font-bold">
+                                <span>15cm ──</span>
+                                <div class="w-0.5 h-full bg-amber-400/60"></div>
+                                <span>0cm ──</span>
+                            </div>
+                            <!-- Dog Doll Reference -->
+                            <div class="flex flex-col items-center">
+                                <div class="w-24 h-32 bg-amber-200/80 rounded-2xl border-2 border-amber-400 flex flex-col items-center justify-center shadow-md p-2">
+                                    <span class="text-5xl mb-1">🐩</span>
+                                    <span class="text-[11px] font-bold text-amber-900 bg-white/80 px-2 py-0.5 rounded-full">15cm 인형</span>
+                                </div>
+                                <span class="text-xs text-amber-900 mt-2 font-bold">포켓멍즈 인형</span>
+                            </div>
+                        </div>
+                        <p class="text-xs text-center text-stone-500 mt-3">
+                            * 모든 인형 상단에는 탈부착 가능한 골드 볼체인 스트랩 고리가 기본 부착되어 있습니다.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Shop Section -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        
+        <!-- Mobile Search -->
+        <div class="md:hidden mb-6">
+            <div class="relative w-full">
+                <input type="text" id="mobileSearchInput" oninput="syncSearch(this.value)" placeholder="견종 검색 (예: 말티즈, 비숑, 웰시코기...)" 
+                    class="w-full pl-10 pr-4 py-2.5 bg-white border border-amber-200 rounded-full text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
+                <i data-lucide="search" class="w-4 h-4 text-amber-600 absolute left-3.5 top-3"></i>
+            </div>
+        </div>
+
+        <!-- Filter & Sort Bar -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+            <!-- Category Pills -->
+            <div class="flex flex-wrap gap-2" id="categoryFilters">
+                <button onclick="setCategory('all')" class="cat-btn active px-4 py-2 rounded-full text-sm font-semibold bg-[#4A3525] text-white transition">
+                    전체 견종 (24)
+                </button>
+                <button onclick="setCategory('small')" class="cat-btn px-4 py-2 rounded-full text-sm font-semibold bg-amber-100/80 text-stone-700 hover:bg-amber-200 transition">
+                    소형견 친구들
+                </button>
+                <button onclick="setCategory('medium')" class="cat-btn px-4 py-2 rounded-full text-sm font-semibold bg-amber-100/80 text-stone-700 hover:bg-amber-200 transition">
+                    중형견 친구들
+                </button>
+                <button onclick="setCategory('large')" class="cat-btn px-4 py-2 rounded-full text-sm font-semibold bg-amber-100/80 text-stone-700 hover:bg-amber-200 transition">
+                    대형견 친구들
+                </button>
+                <button onclick="setCategory('korean')" class="cat-btn px-4 py-2 rounded-full text-sm font-semibold bg-amber-100/80 text-stone-700 hover:bg-amber-200 transition">
+                    🇰🇷 토종견 에디션
+                </button>
+            </div>
+
+            <!-- Sort Select -->
+            <div class="flex items-center gap-2 self-end sm:self-auto">
+                <span class="text-xs text-stone-500">정렬:</span>
+                <select id="sortSelect" onchange="filterProducts()" class="bg-white border border-amber-200 rounded-xl px-3 py-1.5 text-sm text-stone-700 focus:outline-none focus:ring-2 focus:ring-amber-400">
+                    <option value="popular">인기순</option>
+                    <option value="priceLow">낮은 가격순</option>
+                    <option value="priceHigh">높은 가격순</option>
+                    <option value="name">가나다순</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Product Count -->
+        <div class="mb-4 text-sm text-stone-600">
+            총 <span id="visibleCount" class="font-bold text-amber-700">24</span>종의 15cm 강아지 인형이 준비되어 있습니다.
+        </div>
+
+        <!-- Product Grid -->
+        <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            <!-- Products will be injected via JavaScript -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="hidden text-center py-20">
+            <div class="text-5xl mb-3">🐾</div>
+            <h3 class="font-brand text-2xl text-stone-700 mb-1">찾으시는 견종이 보이지 않나요?</h3>
+            <p class="text-stone-500 text-sm mb-4">검색어를 다시 확인하거나 전체 견종 목록을 살펴보세요.</p>
+            <button onclick="resetFilters()" class="px-5 py-2 bg-amber-500 text-white rounded-full text-sm font-semibold hover:bg-amber-600 transition">
+                전체 견종 보기
+            </button>
+        </div>
+    </main>
+
+    <!-- Custom Collar & Gift Section -->
+    <section class="bg-amber-50/90 border-t border-amber-100 py-12 mt-12">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="font-brand text-2xl sm:text-3xl text-[#4A3525] mb-3">🎁 반려견 친구 선물로도 딱 좋아요!</h2>
+            <p class="text-stone-600 text-sm sm:text-base mb-8">
+                모든 인형은 개별 더스트백과 15cm 전용 투명 선물 박스에 안전하게 포장되어 출고됩니다.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
+                <div class="bg-white p-5 rounded-2xl border border-amber-200/70 shadow-sm">
+                    <div class="text-2xl mb-2">🧶</div>
+                    <h3 class="font-bold text-stone-800 mb-1">견종별 디테일 원단</h3>
+                    <p class="text-xs text-stone-600 leading-relaxed">푸들의 뽀글거리는 컬, 말티즈의 부드러운 직모, 웰시코기의 이중모 질감을 각기 다른 원단으로 재현했습니다.</p>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-amber-200/70 shadow-sm">
+                    <div class="text-2xl mb-2">🐕‍🦺</div>
+                    <h3 class="font-bold text-stone-800 mb-1">산책 가방 & 차키 키링</h3>
+                    <p class="text-xs text-stone-600 leading-relaxed">15cm 크기로 에코백, 강아지 산책 가방, 차량 백미러에 걸어두면 언제든 우리 아이가 곁에 있는 기분을 느낄 수 있어요.</p>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-amber-200/70 shadow-sm">
+                    <div class="text-2xl mb-2">💝</div>
+                    <h3 class="font-bold text-stone-800 mb-1">무지개다리 펫로스 케어</h3>
+                    <p class="text-xs text-stone-600 leading-relaxed">소중한 아이를 그리워하는 보호자분들을 위해 아담한 품에 쏙 안기는 무게감과 포근한 촉감으로 제작합니다.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#3D312A] text-amber-100/80 py-10 text-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div>
+                <div class="font-brand text-xl text-white mb-1">포켓멍즈 (PocketMungs)</div>
+                <p>반려인을 위한 15cm 프리미엄 강아지 인형 스토어 | 대표: 김멍멍 | 사업자등록번호: 123-45-67890</p>
+                <p class="mt-1 text-amber-200/60">고객센터: 1588-0000 (평일 10:00 ~ 17:00) | 모든 제품은 KC 안전인증을 완료했습니다.</p>
+            </div>
+            <div class="text-right">
+                <p>© 2025 PocketMungs Corp. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Product Detail Modal -->
+    <div id="productModal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-amber-200 animate-fade-in">
+            <div id="modalHeaderBg" class="p-8 text-center relative">
+                <button onclick="closeModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/80 hover:bg-white flex items-center justify-center text-stone-700 shadow">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+                <div id="modalEmoji" class="text-7xl mb-3 inline-block drop-shadow-sm">🐶</div>
+                <div id="modalBadge" class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-white/90 text-amber-900 shadow-sm"></div>
+            </div>
+            <div class="p-6">
+                <div class="flex justify-between items-start mb-2">
+                    <div>
+                        <h3 id="modalName" class="font-brand text-2xl text-stone-800">견종 이름</h3>
+                        <p id="modalEngName" class="text-xs text-stone-400">English Breed Name</p>
+                    </div>
+                    <div class="text-right">
+                        <span id="modalPrice" class="text-xl font-extrabold text-[#D97706]">18,900원</span>
+                        <p class="text-[11px] text-stone-400">부가세 포함</p>
+                    </div>
+                </div>
+
+                <p id="modalDesc" class="text-sm text-stone-600 leading-relaxed my-4 bg-amber-50/70 p-3.5 rounded-xl border border-amber-100">
+                    상세 설명
+                </p>
+
+                <!-- Specs -->
+                <div class="grid grid-cols-2 gap-2 text-xs mb-4">
+                    <div class="bg-stone-50 p-2.5 rounded-lg border border-stone-100">
+                        <span class="text-stone-400 block">크기 (높이 기준)</span>
+                        <strong class="text-stone-700">약 15cm (±1cm)</strong>
+                    </div>
+                    <div class="bg-stone-50 p-2.5 rounded-lg border border-stone-100">
+                        <span class="text-stone-400 block">소재 / 구성</span>
+                        <strong class="text-stone-700">고밀도 극세사 + 볼체인</strong>
+                    </div>
+                </div>
+
+                <!-- Custom Name Tag Option -->
+                <div class="mb-5">
+                    <label class="block text-xs font-bold text-stone-700 mb-1.5">
+                        🏷️ 무료 서비스: 우리 강아지 이름표 각인 (선택)
+                    </label>
+                    <input type="text" id="customNameInput" maxlength="10" placeholder="예: 초코, 두부, 보리 (미입력 시 기본 하트팬던트)" 
+                        class="w-full px-3.5 py-2 text-sm border border-amber-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-400">
+                </div>
+
+                <div class="flex gap-2">
+                    <button onclick="addToCartFromModal()" class="flex-1 bg-[#D97706] hover:bg-amber-700 text-white font-bold py-3 rounded-xl transition flex items-center justify-center gap-2 shadow-md">
+                        <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                        <span>장바구니에 담기</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Shopping Cart Drawer -->
+    <div id="cartDrawer" class="fixed inset-0 z-50 hidden">
+        <div class="absolute inset-0 bg-black/40 backdrop-blur-xs" onclick="toggleCart()"></div>
+        <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-white shadow-2xl flex flex-col">
+            <div class="p-5 border-b border-amber-100 flex items-center justify-between bg-amber-50/50">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="shopping-bag" class="w-5 h-5 text-amber-700"></i>
+                    <h3 class="font-brand text-xl text-stone-800">장바구니</h3>
+                </div>
+                <button onclick="toggleCart()" class="p-1.5 rounded-full hover:bg-amber-100 text-stone-600">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Cart Items List -->
+            <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-4">
+                <!-- Cart items injected here -->
+            </div>
+
+            <!-- Cart Summary & Checkout -->
+            <div class="p-5 border-t border-amber-100 bg-amber-50/40">
+                <div class="space-y-1.5 text-sm mb-4">
+                    <div class="flex justify-between text-stone-600">
+                        <span>상품 금액</span>
+                        <span id="cartSubtotal">0원</span>
+                    </div>
+                    <div class="flex justify-between text-stone-600">
+                        <span>배송비 <span class="text-xs text-amber-600">(3만원 이상 무료)</span></span>
+                        <span id="cartShipping">3,000원</span>
+                    </div>
+                    <div class="flex justify-between text-base font-extrabold text-stone-900 pt-2 border-t border-amber-200/60">
+                        <span>총 결제 예정 금액</span>
+                        <span id="cartTotal" class="text-[#D97706]">0원</span>
+                    </div>
+                </div>
+                <button onclick="checkout()" id="checkoutBtn" class="w-full py-3.5 bg-[#4A3525] hover:bg-stone-800 disabled:bg-stone-300 text-white font-bold rounded-xl transition shadow-md">
+                    주문하기
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden bg-stone-900/95 text-white px-5 py-3 rounded-full text-sm font-medium shadow-xl flex items-center gap-2">
+        <span>🐾</span>
+        <span id="toastMsg">장바구니에 담겼습니다!</span>
+    </div>
+
+    <script>
+        // 24 Dog Breeds Data (Korean Market Pricing in KRW, ~15cm size)
+        const dogDolls = [
+            { id: 1, name: "말티즈 (Maltese)", eng: "Maltese", category: "small", price: 17900, popular: 100, emoji: "🐶", bg: "bg-rose-50", tag: "BEST 1위", desc: "새하얀 실크 털과 까만 콩 세 개(눈, 코)를 완벽 재현! 한국 집사님들이 가장 사랑하는 15cm 말티즈 인형입니다." },
+            { id: 2, name: "토이 푸들 (애프리)", eng: "Toy Poodle", category: "small", price: 18500, popular: 98, emoji: "🐩", bg: "bg-amber-50", tag: "인기 급상승", desc: "몽글몽글한 테디베어 컷의 에프리콧 푸들! 복슬복슬한 부클 원단을 사용해 실제 푸들 같은 촉감을 자랑합니다." },
+            { id: 3, name: "비숑 프리제", eng: "Bichon Frise", category: "small", price: 19500, popular: 96, emoji: "☁️", bg: "bg-sky-50", tag: "하이바 컷", desc: "동글동글 완벽한 하이바 컷을 자랑하는 15cm 비숑 인형. 솜사탕처럼 빵빵한 볼륨감이 매력 포인트입니다." },
+            { id: 4, name: "포메라니안 (화이트)", eng: "Pomeranian", category: "small", price: 18900, popular: 95, emoji: "🦊", bg: "bg-orange-50", tag: "곰돌이 컷", desc: "작은 뾰족 귀와 풍성한 가슴털이 매력적인 곰돌이 컷 포메라니안. 한 손에 쏙 들어오는 15cm 미니 사이즈입니다." },
+            { id: 5, name: "시바견 (적시바)", eng: "Shiba Inu", category: "medium", price: 18900, popular: 94, emoji: "🐕", bg: "bg-amber-100/70", tag: "볼살 쫀득", desc: "통통하게 당겨보고 싶은 모찌 볼살과 돌돌 말린 꼬리가 특징인 15cm 시바견 인형입니다." },
+            { id: 6, name: "웰시코기", eng: "Welsh Corgi", category: "medium", price: 19900, popular: 93, emoji: "🍞", bg: "bg-yellow-50", tag: "식빵 엉덩이", desc: "짧은 다리와 하트 모양의 식빵 엉덩이가 완벽하게 구현된 15cm 웰시코기 인형입니다." },
+            { id: 7, name: "골든 리트리버", eng: "Golden Retriever", category: "large", price: 21000, popular: 92, emoji: "🦮", bg: "bg-amber-50", tag: "인절미", desc: "순둥순둥한 눈매와 크림 골드빛 털을 가진 15cm 아기 인절미 리트리버 인형입니다." },
+            { id: 8, name: "진돗개 (백구)", eng: "Korean Jindo", category: "korean", price: 19500, popular: 91, emoji: "🐺", bg: "bg-stone-100", tag: "🇰🇷 토종견", desc: "늠름한 쫑긋 귀와 듬직한 매력을 담은 15cm 백구 인형. 태극 참 장식이 함께 제공됩니다." },
+            { id: 9, name: "닥스훈트 (블랙탄)", eng: "Dachshund", category: "small", price: 18500, popular: 88, emoji: "🌭", bg: "bg-stone-100", tag: "롱허리 숏다리", desc: "길쭉한 허리와 매력적인 눈썹 점(탄)이 포인트인 15cm 블랙탄 닥스훈트 인형입니다." },
+            { id: 10, name: "시츄", eng: "Shih Tzu", category: "small", price: 18500, popular: 87, emoji: "🎀", bg: "bg-pink-50", tag: "사과머리", desc: "앙증맞은 사과머리 리본과 순한 눈망울이 사랑스러운 15cm 시츄 인형입니다." },
+            { id: 11, name: "치와와 (단모)", eng: "Chihuahua", category: "small", price: 16900, popular: 85, emoji: "🐭", bg: "bg-orange-50/70", tag: "초미니 감성", desc: "큰 눈망울과 쫑긋한 큰 귀가 매력적인 치와와. 가방에 걸기 가장 좋은 가벼운 15cm 인형입니다." },
+            { id: 12, name: "프렌치 불독", eng: "French Bulldog", category: "medium", price: 19900, popular: 84, emoji: "🐷", bg: "bg-slate-100", tag: "박쥐귀 매력", desc: "코를 골 것 같은 앙증맞은 주름과 박쥐 귀가 특징인 15cm 크림 프렌치 불독입니다." },
+            { id: 13, name: "사모예드", eng: "Samoyed", category: "large", price: 21500, popular: 89, emoji: "🐻‍❄️", bg: "bg-blue-50/60", tag: "미소천사", desc: "특유의 '사모예드 스마일'과 새하얀 솜털을 풍성하게 살린 15cm 미소천사 인형입니다." },
+            { id: 14, name: "보더콜리", eng: "Border Collie", category: "medium", price: 20500, popular: 83, emoji: "🐼", bg: "bg-zinc-100", tag: "천재견", desc: "깔끔한 흑백 가르마 패턴과 영리한 눈빛을 담은 15cm 보더콜리 인형입니다." },
+            { id: 15, name: "요크셔 테리어", eng: "Yorkshire Terrier", category: "small", price: 17900, popular: 82, emoji: "👑", bg: "bg-amber-50", tag: "보석같은 털빛", desc: "실버와 골드 투톤의 윤기 나는 털결과 붉은 리본을 매치한 15cm 요키 인형입니다." },
+            { id: 16, name: "미니어처 슈나우저", eng: "Schnauzer", category: "small", price: 19500, popular: 81, emoji: "🧔", bg: "bg-gray-100", tag: "멋쟁이 수염", desc: "하얗고 풍성한 눈썹과 입가 수염 디테일이 살아있는 15cm 솔트앤페퍼 슈나우저입니다." },
+            { id: 17, name: "비글", eng: "Beagle", category: "medium", price: 18900, popular: 80, emoji: "🐶", bg: "bg-orange-100/50", tag: "장꾸 매력", desc: "축 늘어진 부드러운 큰 귀와 트라이컬러 무늬가 귀여운 15cm 비글 인형입니다." },
+            { id: 18, name: "시베리안 허스키", eng: "Siberian Husky", category: "large", price: 21500, popular: 86, emoji: "🐺", bg: "bg-sky-50", tag: "오드아이 디테일", desc: "카리스마 넘치는 이마 불꽃 무늬와 반전 댕청미를 담은 15cm 허스키 인형입니다." },
+            { id: 19, name: "카발리에 킹 찰스 스패니얼", eng: "Cavalier King Charles", category: "small", price: 20900, popular: 79, emoji: "🤎", bg: "bg-rose-50/70", tag: "우아한 웨이브귀", desc: "귀족적인 블렌하임(밤색+흰색) 무늬와 곱슬거리는 긴 귀가 우아한 15cm 인형입니다." },
+            { id: 20, name: "이탈리안 그레이하운드", eng: "Italian Greyhound", category: "small", price: 19900, popular: 78, emoji: "🦌", bg: "bg-stone-100", tag: "슬림 롱다리", desc: "사슴처럼 여리여리한 실루엣과 매끈한 단모 촉감을 살린 15cm 아이쥐 인형입니다." },
+            { id: 21, name: "삽살개 (청삽살이)", eng: "Sapsaree", category: "korean", price: 20500, popular: 77, emoji: "🦁", bg: "bg-neutral-100", tag: "🇰🇷 천연기념물", desc: "눈을 덮는 복슬복슬한 긴 털과 귀신을 쫓는 든든한 매력을 담은 15cm 한국 토종 삽살개 인형입니다." },
+            { id: 22, name: "풍산개", eng: "Pungsan Dog", category: "korean", price: 19900, popular: 76, emoji: "🐻‍❄️", bg: "bg-amber-50/60", tag: "🇰🇷 듬직한 용맹견", desc: "진돗개보다 둥글고 묵직한 두상과 뽀얀 크림빛 털을 재현한 15cm 풍산개 인형입니다." },
+            { id: 23, name: "꼬똥 드 툴레아", eng: "Coton de Tulear", category: "small", price: 20500, popular: 85, emoji: "🍥", bg: "bg-pink-50/50", tag: "한국의 목화솜", desc: "목화솜처럼 가볍고 뽀송뽀송한 장모 원단으로 제작한 15cm 꼬똥 드 툴레아 인형입니다." },
+            { id: 24, name: "아메리칸 코카 스패니얼", eng: "Cocker Spaniel", category: "medium", price: 19900, popular: 80, emoji: "🍯", bg: "bg-amber-100/60", tag: "꿀벌 컬러", desc: "달콤한 버프(골드) 컬러와 풍성하게 웨이브진 귀털이 사랑스러운 15cm 코카 스패니얼입니다." }
+        ];
+
+        let currentCategory = 'all';
+        let selectedDoll = null;
+        let cart = [];
+
+        // Format KRW Currency
+        function formatKRW(amount) {
+            return amount.toLocaleString('ko-KR') + '원';
+        }
+
+        // Render Products
+        function renderProducts(items) {
+            const grid = document.getElementById('productGrid');
+            const emptyState = document.getElementById('emptyState');
+            const visibleCount = document.getElementById('visibleCount');
+
+            visibleCount.textContent = items.length;
+
+            if (items.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = items.map(doll => `
+                <div class="doll-card bg-white rounded-2xl border border-amber-100/90 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col justify-between group cursor-pointer" onclick="openModal(${doll.id})">
+                    <div>
+                        <div class="${doll.bg} h-44 flex flex-col items-center justify-center relative p-4">
+                            <span class="absolute top-3 left-3 bg-white/90 text-amber-900 text-[11px] font-bold px-2.5 py-1 rounded-full shadow-xs">
+                                ${doll.tag}
+                            </span>
+                            <span class="absolute top-3 right-3 bg-stone-800/75 text-white text-[10px] font-medium px-2 py-0.5 rounded-md">
+                                15cm
+                            </span>
+                            <div class="doll-avatar text-6xl select-none my-2">
+                                ${doll.emoji}
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <div class="text-[11px] text-amber-700 font-semibold mb-0.5">${getCategoryLabel(doll.category)}</div>
+                            <h3 class="font-bold text-stone-800 text-base group-hover:text-[#D97706] transition">${doll.name}</h3>
+                            <p class="text-xs text-stone-500 line-clamp-2 mt-1.5 leading-relaxed">${doll.desc}</p>
+                        </div>
+                    </div>
+                    <div class="px-4 pb-4 pt-2 flex items-center justify-between border-t border-stone-50">
+                        <div>
+                            <span class="font-extrabold text-lg text-stone-900">${formatKRW(doll.price)}</span>
+                        </div>
+                        <button onclick="event.stopPropagation(); quickAdd(${doll.id})" 
+                            class="bg-amber-100 hover:bg-[#D97706] text-amber-900 hover:text-white px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1">
+                            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                            <span>담기</span>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        function getCategoryLabel(cat) {
+            const map = {
+                small: '소형견 • 15cm',
+                medium: '중형견 • 15cm',
+                large: '대형견 • 15cm',
+                korean: '한국 토종견 • 15cm'
+            };
+            return map[cat] || '15cm 인형';
+        }
+
+        // Filter & Sort Logic
+        function filterProducts() {
+            const query = document.getElementById('searchInput').value.trim().toLowerCase();
+            const sortType = document.getElementById('sortSelect').value;
+
+            let filtered = dogDolls.filter(doll => {
+                const matchCat = currentCategory === 'all' || doll.category === currentCategory;
+                const matchQuery = doll.name.toLowerCase().includes(query) || 
+                                   doll.eng.toLowerCase().includes(query) || 
+                                   doll.desc.toLowerCase().includes(query) ||
+                                   doll.tag.toLowerCase().includes(query);
+                return matchCat && matchQuery;
+            });
+
+            if (sortType === 'popular') {
+                filtered.sort((a, b) => b.popular - a.popular);
+            } else if (sortType === 'priceLow') {
+                filtered.sort((a, b) => a.price - b.price);
+            } else if (sortType === 'priceHigh') {
+                filtered.sort((a, b) => b.price - a.price);
+            } else if (sortType === 'name') {
+                filtered.sort((a, b) => a.name.localeCompare(b.name, 'ko'));
+            }
+
+            renderProducts(filtered);
+        }
+
+        function syncSearch(val) {
+            document.getElementById('searchInput').value = val;
+            filterProducts();
+        }
+
+        function setCategory(cat) {
+            currentCategory = cat;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                btn.classList.remove('bg-[#4A3525]', 'text-white');
+                btn.classList.add('bg-amber-100/80', 'text-stone-700');
+            });
+            event.target.classList.remove('bg-amber-100/80', 'text-stone-700');
+            event.target.classList.add('bg-[#4A3525]', 'text-white');
+            filterProducts();
+        }
+
+        function resetFilters() {
+            currentCategory = 'all';
+            document.getElementById('searchInput').value = '';
+            document.getElementById('mobileSearchInput').value = '';
+            document.getElementById('sortSelect').value = 'popular';
+            document.querySelectorAll('.cat-btn').forEach((btn, idx) => {
+                if (idx === 0) {
+                    btn.classList.add('bg-[#4A3525]', 'text-white');
+                    btn.classList.remove('bg-amber-100/80', 'text-stone-700');
+                } else {
+                    btn.classList.remove('bg-[#4A3525]', 'text-white');
+                    btn.classList.add('bg-amber-100/80', 'text-stone-700');
+                }
+            });
+            filterProducts();
+        }
+
+        // Modal Functions
+        function openModal(id) {
+            selectedDoll = dogDolls.find(d => d.id === id);
+            if (!selectedDoll) return;
+
+            document.getElementById('modalHeaderBg').className = `${selectedDoll.bg} p-8 text-center relative`;
+            document.getElementById('modalEmoji').textContent = selectedDoll.emoji;
+            document.getElementById('modalBadge').textContent = `${selectedDoll.tag} | 15cm 규격`;
+            document.getElementById('modalName').textContent = selectedDoll.name;
+            document.getElementById('modalEngName').textContent = selectedDoll.eng;
+            document.getElementById('modalPrice').textContent = formatKRW(selectedDoll.price);
+            document.getElementById('modalDesc').textContent = selectedDoll.desc;
+            document.getElementById('customNameInput').value = '';
+
+            document.getElementById('productModal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('productModal').classList.add('hidden');
+            selectedDoll = null;
+        }
+
+        // Cart Functions
+        function quickAdd(id) {
+            const doll = dogDolls.find(d => d.id === id);
+            addItemToCart(doll, '');
+        }
+
+        function addToCartFromModal() {
+            if (!selectedDoll) return;
+            const customTag = document.getElementById('customNameInput').value.trim();
+            addItemToCart(selectedDoll, customTag);
+            closeModal();
+        }
+
+        function addItemToCart(doll, customTag) {
+            const existingIndex = cart.findIndex(item => item.id === doll.id && item.customTag === customTag);
+            if (existingIndex > -1) {
+                cart[existingIndex].qty += 1;
+            } else {
+                cart.push({
+                    ...doll,
+                    customTag: customTag,
+                    qty: 1
+                });
+            }
+            updateCartUI();
+            showToast(`'${doll.name}' 15cm 인형이 장바구니에 담겼습니다!`);
+        }
+
+        function updateQty(index, delta) {
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const container = document.getElementById('cartItemsContainer');
+            const countBadge = document.getElementById('cartCount');
+            const subtotalEl = document.getElementById('cartSubtotal');
+            const shippingEl = document.getElementById('cartShipping');
+            const totalEl = document.getElementById('cartTotal');
+            const checkoutBtn = document.getElementById('checkoutBtn');
+
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            countBadge.textContent = totalItems;
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-16 text-stone-400">
+                        <div class="text-4xl mb-2">🛒</div>
+                        <p class="text-sm">장바구니가 비어있습니다.</p>
+                        <p class="text-xs mt-1">우리 강아지를 닮은 15cm 친구를 담아보세요!</p>
+                    </div>
+                `;
+                subtotalEl.textContent = '0원';
+                shippingEl.textContent = '0원';
+                totalEl.textContent = '0원';
+                checkoutBtn.disabled = true;
+                return;
+            }
+
+            checkoutBtn.disabled = false;
+            let subtotal = 0;
+
+            container.innerHTML = cart.map((item, idx) => {
+                subtotal += item.price * item.qty;
+                return `
+                    <div class="flex items-center gap-3 bg-stone-50 p-3 rounded-2xl border border-stone-100">
+                        <div class="${item.bg} w-14 h-14 rounded-xl flex items-center justify-center text-3xl shrink-0">
+                            ${item.emoji}
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <h4 class="font-bold text-sm text-stone-800 truncate">${item.name}</h4>
+                            <p class="text-[11px] text-stone-500">사이즈: 15cm ${item.customTag ? `| 각인: "${item.customTag}"` : '| 기본 하트팬던트'}</p>
+                            <p class="text-xs font-bold text-[#D97706] mt-1">${formatKRW(item.price * item.qty)}</p>
+                        </div>
+                        <div class="flex items-center gap-1.5 bg-white border border-stone-200 rounded-lg px-1.5 py-1">
+                            <button onclick="updateQty(${idx}, -1)" class="w-5 h-5 flex items-center justify-center text-stone-600 hover:text-black font-bold">-</button>
+                            <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
+                            <button onclick="updateQty(${idx}, 1)" class="w-5 h-5 flex items-center justify-center text-stone-600 hover:text-black font-bold">+</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const shipping = subtotal >= 30000 ? 0 : 3000;
+            subtotalEl.textContent = formatKRW(subtotal);
+            shippingEl.textContent = shipping === 0 ? '무료배송 🎉' : formatKRW(shipping);
+            totalEl.textContent = formatKRW(subtotal + shipping);
+        }
+
+        function toggleCart() {
+            const drawer = document.getElementById('cartDrawer');
+            drawer.classList.toggle('hidden');
+        }
+
+        function checkout() {
+            if (cart.length === 0) return;
+            alert('🎉 주문이 접수되었습니다!\n우리 강아지 닮은 15cm 인형을 정성껏 포장해 보내드릴게요.');
+            cart = [];
+            updateCartUI();
+            toggleCart();
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2500);
+        }
+
+        // Initial Render
+        renderProducts(dogDolls);
+        updateCartUI();
+        lucide.createIcons();
+    </script>
+</body>
+</html>
